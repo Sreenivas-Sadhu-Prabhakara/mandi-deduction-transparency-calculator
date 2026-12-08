@@ -1,0 +1,47 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:640px){ .row3, .row2 { grid-template-columns:1fr; } }
+.cols.calc > * { min-width:0; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 10px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.sub3 { font-size:.95rem; margin:20px 0 10px; }
+.lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.tablewrap { overflow-x:auto; position:relative; }
+
+input[type=date] {
+  width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+}
+input[type=date]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+
+details.meta { margin-bottom:8px; }
+details.meta summary, .slipbox summary { cursor:pointer; font-weight:600; color:var(--ink-2); margin-bottom:10px; }
+
+/* charges: each row is a small grid card (name on top, then how / amount / who / remove) so it fits a phone */
+#charges thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#charges, #charges tbody { display:block; }
+#charges tr { display:grid; grid-template-columns:1.3fr .9fr .8fr auto; gap:6px; padding:8px 0; border-bottom:1px solid var(--line); }
+#charges td { display:block; padding:0; border:none; min-width:0; }
+#charges td:first-child { grid-column:1 / -1; }
+#charges input, #charges select { padding:8px 9px; font-size:.88rem; }
+#charges td:nth-child(3) input { text-align:right; }
+.btn.rm { padding:6px 11px; }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:0 0 14px; }
+.errors ul { margin:6px 0 0; padding-left:18px; }
+.verdict { font-weight:700; border-radius:8px; padding:10px 14px; margin:-4px 0 14px; font-size:.95rem; }
+.verdict.short { color:var(--bad); background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); }
+.verdict.ok { color:var(--ok); background:color-mix(in srgb,var(--ok) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line)); }
+.breakdown tr.head td { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); padding-top:14px; }
+#breakdown td.num { white-space:nowrap; }
+.breakdown tr.buyer td { color:var(--ink-3); font-style:italic; }
+.breakdown td .why { display:block; font-size:.76rem; color:var(--ink-3); }
+.notes { padding-left:18px; }
+.slipbox { margin-top:16px; }
+#slip { white-space:pre-wrap; font-size:.8rem; }
+
+@media print {
+  .inputs, .prose, .hero, .slipbox, #status { display:none !important; }
+  .cols.calc { display:block; }
+  .sticky { position:static; }
+}

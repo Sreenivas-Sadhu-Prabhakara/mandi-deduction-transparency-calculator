@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Mandi deduction transparency calculator · Open MSME</title>
+  <meta name="description" content="Check what a mandi sale should really pay: enter the rate, weight, bag tare, moisture and dockage and every charge — commission, hamali, weighing, market fee — and get the net payable with an itemised slip you can share. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Mandi deduction transparency calculator · Open MSME">
+  <meta property="og:description" content="Rate, weight and every deduction in; the net the farmer should be paid out — with a shareable itemised slip.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">mandi deductions</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Agriculture · India</div>
+        <h1>Mandi deduction transparency calculator</h1>
+        <p class="lede">Put in the rate you were quoted, the weight on the slip and every cut — bag weight, moisture, dockage, commission, hamali, weighing, market fee. Get the net you should actually be paid, line by line, and a slip you can share or print.</p>
+        <div class="who">
+          <span class="pill">Farmers selling at APMC mandis</span>
+          <span class="pill reg">State APMC Act charges</span>
+          <span class="pill reg">Legal Metrology Act, 2009</span>
+          <span class="pill">Data stays in this browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card inputs" aria-labelledby="in-h">
+          <h2 id="in-h">Your sale</h2>
+
+          <details class="meta">
+            <summary>Names for the slip <span class="hint">optional</span></summary>
+            <div class="row2">
+              <div class="field"><label for="farmer">Farmer</label><input type="text" id="farmer" maxlength="120" autocomplete="name"></div>
+              <div class="field"><label for="trader">Trader / commission agent</label><input type="text" id="trader" maxlength="120"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="commodity">Crop</label><input type="text" id="commodity" maxlength="120"></div>
+              <div class="field"><label for="mandi">Mandi</label><input type="text" id="mandi" maxlength="120"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
+              <div class="field"><label for="slipNo">Slip / lot no.</label><input type="text" id="slipNo" maxlength="120"></div>
+            </div>
+          </details>
+
+          <h3 class="sub3">Rate and weight</h3>
+          <div class="field">
+            <span class="lbl" id="basis-l">Rate is quoted</span>
+            <div class="seg" role="group" aria-labelledby="basis-l">
+              <button type="button" data-basis="qtl" aria-pressed="true">per quintal (100 kg)</button>
+              <button type="button" data-basis="kg" aria-pressed="false">per kg</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="rate">Rate</label>
+              <div class="inp has-pre has-suf"><span class="pre">₹</span><input type="text" inputmode="decimal" id="rate"><span class="suf" id="rate-suf">/qtl</span></div>
+            </div>
+            <div class="field">
+              <label for="bags">Number of bags</label>
+              <input type="text" inputmode="numeric" id="bags">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="weighed">Weight on the weighing slip <span class="hint">with bags</span></label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="weighed"><span class="suf">kg</span></div>
+            </div>
+            <div class="field">
+              <label for="tarePerBag">Bag weight (tare) <span class="hint">per empty bag</span></label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="tarePerBag"><span class="suf">kg</span></div>
+            </div>
+          </div>
+
+          <h3 class="sub3">Quality cuts (weight)</h3>
+          <div class="row3">
+            <div class="field">
+              <label for="moistureActual">Moisture measured</label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="moistureActual"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="moistureStandard">Moisture standard <span class="hint">check current rules</span></label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="moistureStandard"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="moistureMethod">Cut method</label>
+              <select id="moistureMethod">
+                <option value="dry">Dry-matter equivalent</option>
+                <option value="flat">1% weight per point</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="dockageActual">Dockage / foreign matter measured</label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="dockageActual"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="dockageAllowed">Dockage allowed <span class="hint">check current rules</span></label>
+              <div class="inp has-suf"><input type="text" inputmode="decimal" id="dockageAllowed"><span class="suf">%</span></div>
+            </div>
+          </div>
+
+          <h3 class="sub3">Charges (money)</h3>
+          <p class="fine">Who bears market fee and commission depends on your state's APMC Act and rules, and on what your mandi has notified — in many states the market fee is charged to the buyer. Mark a charge <b>Buyer</b> and it is shown on the slip but not cut from your money.</p>
+          <div class="tablewrap">
+            <table class="breakdown edit" id="charges">
+              <caption class="sr">Charges</caption>
+              <thead><tr><th scope="col">Charge</th><th scope="col">How charged</th><th scope="col" class="num">Rate / amount</th><th scope="col">Who pays</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="btnrow"><button class="btn ghost" id="add" type="button">+ Add charge</button></div>
+
+          <h3 class="sub3">Check what you were paid</h3>
+          <div class="field">
+            <label for="received">Amount actually paid <span class="hint">optional</span></label>
+            <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="received"></div>
+          </div>
+        </section>
+
+        <section class="card sticky result" aria-labelledby="out-h" aria-live="polite">
+          <h2 id="out-h">Result</h2>
+          <div class="errors" id="errors" hidden></div>
+          <div class="result-primary">
+            <div class="k">Net payable to farmer</div>
+            <div class="v" id="net">—</div>
+            <div class="sub" id="net-sub">—</div>
+          </div>
+          <div class="verdict" id="verdict" hidden></div>
+
+          <table class="breakdown" id="breakdown"><caption class="sr">Itemised breakdown</caption><tbody></tbody></table>
+          <ul class="notes fine" id="notes"></ul>
+
+          <div class="btnrow">
+            <button class="btn primary" id="share" type="button">Share slip</button>
+            <button class="btn ghost" id="link" type="button">Copy link</button>
+            <button class="btn ghost" id="print" type="button">Print / PDF</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+          <p class="fine" id="status" role="status"></p>
+
+          <details class="slipbox" open>
+            <summary>Slip text</summary>
+            <pre id="slip"></pre>
+          </details>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>The calculator follows the order a mandi bill is built in, so every rupee can be traced.</p>
+        <ol>
+          <li><strong>Bag weight.</strong> The weighing slip includes the bags. Bags × weight of one empty bag is taken off to get the <em>produce weight</em>.</li>
+          <li><strong>Moisture cut.</strong> Only moisture <em>above</em> the standard is cut. The <em>dry-matter</em> method takes off the water that would leave if the lot were dried to the standard: <code>W × (measured − standard) ÷ (100 − standard)</code>. The simpler <em>1% per point</em> method takes <code>W × (measured − standard) ÷ 100</code>. Pick the one your buyer uses.</li>
+          <li><strong>Dockage cut.</strong> Dirt, stones, chaff or other foreign matter above the allowance: <code>W × (measured − allowed) ÷ 100</code>. Moisture and dockage are both measured on the produce as delivered, so both apply to the produce weight.</li>
+          <li><strong>Sale value</strong> = payable weight × rate.</li>
+          <li><strong>Charges</strong> — each one is a % of the sale value, ₹ per quintal of produce weight, ₹ per bag, or a lump sum. Only charges you mark <em>Farmer</em> are taken off.</li>
+          <li><strong>Net payable</strong> = sale value − farmer charges. The <em>realised rate</em> divides that by the produce you brought, so you can compare it with the rate you were quoted.</li>
+        </ol>
+        <p>If you enter what you were actually paid, the calculator shows any shortfall. <strong>Share slip</strong> opens your phone's share sheet (or copies the text) so you can send it on WhatsApp; <strong>Copy link</strong> puts the whole calculation in a link — the numbers live in the part after <code>#</code>, which browsers never send to a server.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; rules</summary>
+          <p>No charge rate is built in. Market fee, commission, hamali and weighing charges are set by each state's APMC Act and rules and by the market committee, and they change — enter the rates notified at your mandi. The default numbers on this page are only an example.</p>
+          <p>Moisture and dockage standards depend on the crop, the buyer and the season (for example the specifications for procurement at MSP). They are your inputs — check current rules.</p>
+          <p>Weights should come from a verified, stamped scale under the Legal Metrology Act, 2009. The calculator trusts the weight you enter; it cannot detect a wrong scale.</p>
+          <p>All arithmetic is exact: money in paise, weight in grams, percentages in hundredths of a percent. Each line is rounded to the nearest paisa or gram, halves away from zero.</p>
+        </details>
+
+        <div class="note">A checking aid, not a legal document. Confirm the charges and standards that apply at your mandi before raising a dispute.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/mandi.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
